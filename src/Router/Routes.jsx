@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 import Home from "../pages/Home";
 import Root from "./../pages/Root"
+import Products from './../pages/Products';
+import ProductDetails from './../pages/ProductDetails';
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -8,7 +10,16 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
+        loader:()=>fetch("/data.json"),
         element: <Home />,
+      },
+      {
+        path:"/products",
+        element: <Products/>,
+      },
+      {
+        path:"/products/:id",
+        element: <ProductDetails/>,
       },
     ],
   },

@@ -1,5 +1,6 @@
 import logo from "../assets/logo.png";
 import github from "../assets/github.png";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -27,10 +28,10 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52 font-medium"
           >
             <li>
-              <a>Home</a>
+              <Link to="/">Home</Link>
             </li>
             <li>
-              <a>Apps</a>
+              <Link to="/products">Apps</Link>
             </li>
             <li>
               <a>Installation</a>
@@ -47,10 +48,10 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-medium">
           <li>
-            <a>Home</a>
+            <Link to="/">Home</Link>
           </li>
           <li>
-            <a>Apps</a>
+            <Link to="/products">Apps</Link>
           </li>
           <li>
             <a>Installation</a>

@@ -3,13 +3,13 @@ const Footer = () => {
   return (
     <footer className="footer bg-neutral text-white p-6 md:px-7">
       <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        {/* Left Section (Logo / Icon) */}
+   
         <div className="flex items-center gap-2">
           <img className="w-8 h-8" src={logo} alt="" />
           <span className="font-semibold text-lg">HERO.IO</span>
         </div>
 
-        {/* Social Icons */}
+        
         <div>
             <h4>social links</h4>
           <div className="flex gap-4">
@@ -50,7 +50,7 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Text */}
+ 
       <div className="text-center mx-auto mt-4 border-t border-gray-700 pt-3 text-sm ">
         Copyright © - All rights reserved
       </div>
