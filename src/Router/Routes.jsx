@@ -3,6 +3,7 @@ import Home from "../pages/Home";
 import Root from "./../pages/Root"
 import Products from './../pages/Products';
 import ProductDetails from './../pages/ProductDetails';
+import Installation from './../pages/Installation';
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path:"/products/:id",
         element: <ProductDetails/>,
+      },
+      {
+        path:"/installation",
+        element: <Installation/>,
       },
     ],
   },
