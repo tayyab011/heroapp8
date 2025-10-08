@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { formatNumber } from '../utilities/numFormat';
 
 const ProductCard = ({product}) => {
     const navigate =useNavigate()
@@ -15,7 +16,9 @@ const ProductCard = ({product}) => {
             <h2 className="card-title">{title}</h2>
 
             <div className="card-actions justify-between">
-              <div className="badge badge-outline">{downloads}</div>
+              <div className="badge badge-outline">
+                {formatNumber(downloads)}
+              </div>
               <div className="badge badge-outline">{ratingAvg}</div>
             </div>
           </div>

@@ -6,6 +6,8 @@ import icondownloads from "../assets/icon-downloads.png"
 import iconreview from "../assets/icon-review.png"
 import Rechart from '../components/Rechart';
 import { useEffect, useState } from 'react';
+import { formatNumber } from '../utilities/numFormat';
+import AppsNotFound from '../components/AppsNotFound';
 const ProductDetails = () => {
     const {
       products,
@@ -52,7 +54,12 @@ if (!getInstalledId) {
         <div className="loading loading-dots loading-xl mx-auto"></div>
       </div>
     );
-  }else{
+  }else if(!product){
+    return( <AppsNotFound/>
+    )
+  }
+  
+  else{
 return (
   <div className="bg-base-200 py-5">
     <div className="hero w-11/12 mx-auto">
@@ -77,7 +84,7 @@ return (
             <div className="text-center">
               <img className="mx-auto" src={icondownloads} alt="" />
               <p>Download</p>
-              <h2 className="text-3xl font-bold">{downloads}</h2>
+              <h2 className="text-3xl font-bold"> {formatNumber(downloads)}</h2>
             </div>
             <div className="text-center">
               <img className="mx-auto" src={iconrating} alt="" />
