@@ -18,11 +18,11 @@ const Home = () => {
       <div>
         <Banner />
         <StatisticNumber />
-        <div>
-          <h1 className="md:text-5xl text-3xl font-bold mb-2 text-center">
+        <div className="py-5">
+          <h1 className=" md:text-4xl text-2xl font-bold  mb-2 text-center">
             Trending Apps
           </h1>
-          <p className=" text-center">
+          <p className=" text-center mb-12 px-3">
             Explore All Trending Apps on the Market developed by us
           </p>
 
@@ -36,7 +36,7 @@ const Home = () => {
               className="btn mx-auto  bg-gradient-to-br border-0 rounded-md  text-white font-semibold from-[#6933E5] to-[#9F61F2]"
               to="/products"
             >
-              show all
+              Show All
             </Link>
           </div>
         </div>

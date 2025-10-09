@@ -3,8 +3,8 @@ import React from 'react';
 const StatisticNumber = () => {
     return (
       <div>
-        <section className="bg-[#6A34E5] text-gray-600 body-font">
-          <div className="container px-5  mx-auto">
+        <section className="body-font bg-gradient-to-br from-[#6933E5] to-[#9F61F2]">
+          <div className="container px-5 pt-12 pb-5 mx-auto">
             <div className="flex flex-col text-center w-full ">
               <h1 className="sm:text-3xl md:text-3xl text-2xl title-font font-bold mb-4 text-white">
                 Trusted by Millions, Built for You

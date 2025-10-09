@@ -1,43 +1,49 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useProduct } from '../hook/useProduct';
 import ProductCard from './ProductCard';
 
 const Products = () => {
     const {products,loading}=useProduct();
-
-   
     const [search,setSearch]=useState("");
-/*     const [err,seterr]=useState(""); */
+    const [searchLoading,setSearchLoading]=useState(false);
 
-if (loading) {
-  return (
-    <div className="min-h-screen flex justify-center items-center ">
-      <div className="loading loading-dots loading-xl mx-auto"></div>
-    </div>
-  );
+const onChangeHandler = (e)=>{
+  
+  setSearchLoading(true)
+  setSearch(e.target.value);
+
+ setTimeout(() => {
+   setSearchLoading(false);
+ }, 100);
 }
 
- 
 
  const remainingData = products.filter((product) =>
    product.title.toLowerCase().includes(search.toLowerCase())
  );
+if (loading || searchLoading) {
+  return (
+    <div className="min-h-screen flex justify-center items-center  ">
+      <div className="loading loading-dots loading-xl mx-auto"></div>
+    </div>
+  );
+} else {
+  return (
+    <div className="w-11/12 mx-auto">
+      <h1 className="md:text-4xl text-3xl font-bold mb-2 mt-8 text-center">
+        Our All Applications
+      </h1>
+      <p className=" text-center mt-4">
+        Explore All Apps on the Market developed by us. We code for Millions
+      </p>
 
-    return (
-      <div className='w-11/12 mx-auto'>
-        <h1 className="md:text-5xl text-3xl font-bold mb-2 text-center">
-          Our All Applications
-        </h1>
-        <p className=" text-center mt-4">
-          Explore All Apps on the Market developed by us. We code for Millions
-        </p>
-
-        <div className="flex justify-between items-center my-8">
-          <h3 className='font-bold'>
-            {remainingData.length === 0
-              ? "No Data Found"
-              : `(${remainingData.length}) Apps Found`}
-          </h3>
+      <div className="flex justify-between items-center my-8">
+        <h3 className="font-bold">
+          {remainingData.length === 0
+            ? "No App Found"
+            : `(${remainingData.length}) Apps Found`}
+        </h3>
+  
           <label className="input">
             <svg
               className="h-6 opacity-50"
@@ -57,20 +63,26 @@ if (loading) {
             </svg>
             <input
               type="search"
-              onChange={(e) => setSearch(e.target.value)}
+              value={search}
+              onChange={onChangeHandler}
               className="grow"
               placeholder="Search"
+           
             />
           </label>
-        </div>
-      
-        <div className=" grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {remainingData.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+  
       </div>
-    );
+
+      <div className=" grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        {remainingData.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+   
 };
 
 export default Products;

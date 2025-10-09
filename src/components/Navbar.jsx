@@ -1,7 +1,7 @@
 import logo from "../assets/logo.png";
 import github from "../assets/github.png";
 import { Link, NavLink } from "react-router-dom";
-
+import "./Nav.css"
 const Navbar = () => {
   return (
     <div className="navbar bg-white shadow-sm md:px-7">
@@ -28,13 +28,19 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52 font-medium"
           >
             <li>
-              <NavLink to="/">Home</NavLink>
+              <NavLink className="font-semibold" to="/">
+                Home
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/products">Apps</NavLink>
+              <NavLink className="font-semibold" to="/products">
+                Apps
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/installation">Installation</NavLink>
+              <NavLink className="font-semibold" to="/installation">
+                Installation
+              </NavLink>
             </li>
           </ul>
         </div>
@@ -48,24 +54,33 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-medium">
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink className="font-semibold" to="/">
+              Home
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/products">Apps</NavLink>
+            <NavLink className="font-semibold" to="/products">
+              Apps
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/installation">Installation</NavLink>
+            <NavLink className="font-semibold" to="/installation">
+              Installation
+            </NavLink>
           </li>
         </ul>
       </div>
 
       <div className="navbar-end">
-        <a className="btn bg-gradient-to-br border-0 rounded-md  text-white font-semibold from-[#6933E5] to-[#9F61F2]">
+        <Link
+          to="https://github.com/tayyab011"
+          className="btn bg-gradient-to-br border-0 rounded-md  text-white font-semibold from-[#6933E5] to-[#9F61F2]"
+        >
           <span className="">
             <img className="" src={github} alt="" />
           </span>{" "}
           Contribute
-        </a>
+        </Link>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import Rechart from '../components/Rechart';
 import { useEffect, useState } from 'react';
 import { formatNumber } from '../utilities/numFormat';
 import AppsNotFound from '../components/AppsNotFound';
+import { toast } from 'react-toastify';
 const ProductDetails = () => {
     const {
       products,
@@ -18,7 +19,11 @@ const ProductDetails = () => {
    const product=products.find(product=>product.id=== Number(id))
 
 const [show,setShow]=useState("")
-
+useEffect(() => {
+  const getInstalledId = JSON.parse(localStorage.getItem("installed"));
+  const exist = getInstalledId?.some((e) => e.id === product?.id);
+  if (exist) setShow(true);
+}, [product?.id]);
 
 const { title, image, companyName, downloads,description, ratingAvg, reviews, size } =
   product || {};
@@ -28,24 +33,32 @@ const { title, image, companyName, downloads,description, ratingAvg, reviews, si
   
    const getInstalledId = JSON.parse(localStorage.getItem("installed"));
 
-   let localedAdd =[]
+   let localedAdd =[];
 
 if (!getInstalledId) {
-    alert("add successfull");
+   
+   
  localedAdd.push(product);
+ 
 }else{
-  const exist = getInstalledId.some((e) => e.id === product.id);
-  if (exist) {
-    setShow(true);
-    alert("already add")
-    return
-  }
+  
+ 
  localedAdd = [...getInstalledId, product];
 }
 
-   
   localStorage.setItem("installed", JSON.stringify(localedAdd));
    setShow(true);
+   
+    toast.success("Installed successfull", {
+      position: "top-center",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+    });
   }
 
   if (loading) {
@@ -98,7 +111,7 @@ return (
             </div>
           </div>
           <button
-           
+            disabled={show}
             onClick={installedBtnClick}
             className="my-6 bg-[#00D390] px-5 py-2 text-white font-semibold rounded-md"
           >

@@ -9,6 +9,11 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <Root />,
+    hydrateFallbackElement: (
+      <div className="min-h-screen flex justify-center items-center ">
+        <div className="loading loading-dots loading-xl mx-auto"></div>
+      </div>
+    ),
     children: [
       {
         index: true,
