@@ -10,7 +10,7 @@ const ProductCard = ({product}) => {
     return (
       <div
         className="flex flex-col  mb-5"
-        onClick={() => navigate(`/products/${id}`)}
+        onClick={() => navigate(`/apps/${id}`)}
       >
         <div className="flex-1 shadow-sm">
           <figure className="rounded-md w-full mx-auto">

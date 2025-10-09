@@ -15,7 +15,7 @@ const AppsNotFound = () => {
               another apps
             </p>
             <button className="block mx-auto btn bg-gradient-to-br border-0 rounded-md  text-white font-semibold from-[#6933E5] to-[#9F61F2]">
-              <Link to="/products"> Go Back</Link>
+              <Link to="/apps"> Go Back</Link>
             </button>
           </div>
         </div>

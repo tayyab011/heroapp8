@@ -72,7 +72,7 @@ return (
       </p>
     </div>
     <div className="flex justify-between w-11/12 mx-auto mt-6 mb-4">
-      <h1 className="font-bold text-2xl">{`(${local?.length}) Apps Found`}</h1>
+      <h1 className="font-bold text-2xl">{`(${local? local?.length : 0}) Apps Found`}</h1>
       <div className="dropdown dropdown-left">
         <div
           onClick={sortHandler}
@@ -95,7 +95,7 @@ return (
         </ul>
       </div>
     </div>
-    {local.length === 0 && (
+    {local?.length === 0 && (
       <h3 className="text-center font-bold text-4xl py-5">no data found</h3>
     )}
     <div className="w-11/12 mx-auto space-y-6 py-12">
