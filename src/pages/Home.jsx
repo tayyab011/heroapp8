@@ -34,7 +34,7 @@ const Home = () => {
           <div className="flex py-7">
             <Link
               className="btn mx-auto  bg-gradient-to-br border-0 rounded-md  text-white font-semibold from-[#6933E5] to-[#9F61F2]"
-              to="/products"
+              to="/apps"
             >
               Show All
             </Link>
